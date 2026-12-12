@@ -19,6 +19,10 @@ export function writeState(state: State) {
     localStorage.setItem(key, JSON.stringify(state))
     return ''
   } catch {
-    return '浏览器无法保存本次更改，请释放存储空间后重试，或先导出交接凭证。'
+    return quotaError()
   }
+}
+
+export function quotaError() {
+  return '浏览器无法保存本次更改，请释放存储空间后重试，或先导出交接凭证。'
 }

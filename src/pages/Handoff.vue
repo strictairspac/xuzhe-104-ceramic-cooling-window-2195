@@ -10,7 +10,9 @@ const app = useWorkspace()
 const selected = ref('')
 const note = ref('')
 const error = ref('')
-const run = computed(() => app.state.runs.find(row => row.id === selected.value) ?? app.state.runs[0])
+const run = computed(() => app.state.runs.find(row => row.id === selected.value)
+  ?? app.state.runs.find(row => app.state.handoffs.some(handoff => handoff.runId === row.id))
+  ?? app.state.runs[0])
 const signed = computed(() => app.state.handoffs.find(item => item.runId === run.value?.id))
 function choose(id: string) {
   selected.value = id
